@@ -98,6 +98,14 @@ async def show_main_menu(message: Message) -> None:
 @router.message(CommandStart())
 async def start(message: Message, state: FSMContext) -> None:
     await state.clear()
+    user = db.get_user(message.from_user.id)
+    if user:
+        await message.answer(
+            f"С возвращением, {escape(user.full_name)}.",
+        )
+        await show_main_menu(message)
+        return
+
     await message.answer(
         "💎 <b>Здравствуйте!</b>\n\n"
         "Я помогу подобрать бриллиант FANREA Jewelry и передам заказ менеджеру.\n\n"
